@@ -45,7 +45,7 @@ npm run build      # genera dist/coffe_shop_angular
 | Qué | Dónde |
 |-----|-------|
 | Número de WhatsApp del carrito | [`src/app/services/cart.service.ts`](src/app/services/cart.service.ts) → `whatsappPhone` |
-| URL de la API del menú | [`src/app/services/menu.service.ts`](src/app/services/menu.service.ts) → `apiUrl` (por defecto `http://localhost:3000/api/menu`) |
+| URL base de la API | [`src/environments/environment.ts`](src/environments/environment.ts) (dev) y [`src/environments/environment.production.ts`](src/environments/environment.production.ts) (prod, vacío por defecto para usar catálogo local) |
 
 > Si la API del menú no responde, la app carga un **menú demo local** automáticamente (modo demostración), así que corre sin backend.
 
@@ -71,7 +71,7 @@ public/               # logo (coloquial_logo.svg), favicon
 | `npm start` | Servidor de desarrollo (`ng serve`) |
 | `npm run build` | Compila para producción en `dist/` |
 | `npm run watch` | Build incremental en modo desarrollo |
-| `npm test` | Ejecuta pruebas unitarias (`ng test`) — aún no hay pruebas |
+| `npm test` | Reservado para pruebas unitarias (pendiente configurar runner en `angular.json`) |
 
 ## 📄 Licencia
 

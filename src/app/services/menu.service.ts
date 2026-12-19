@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Product {
   _id?: string;
@@ -16,9 +17,12 @@ export interface Product {
 })
 export class MenuService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:3000/api/menu';
+  private readonly apiBaseUrl = environment.apiBaseUrl.trim();
 
   getMenu(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.apiUrl);
+    if (!this.apiBaseUrl) {
+      return of([]);
+    }
+    return this.http.get<Product[]>(`${this.apiBaseUrl}/menu`);
   }
 }
