@@ -50,7 +50,7 @@
           <div class="flex items-center gap-4">
             <div class="flex-grow min-w-0">
               <p class="font-semibold text-primary-black dark:text-white-text truncate font-body">{{ item.name }}</p>
-              <p class="text-sm font-bold text-yellow-accent">${{ item.price.toFixed(2) }}</p>
+              <p class="text-sm font-bold text-yellow-accent tabular-nums">{{ cart.formatPrice(item.price) }}</p>
             </div>
 
             <!-- Quantity stepper -->
@@ -87,7 +87,7 @@
       <div class="p-6 border-t border-gray-200 dark:border-white/10 space-y-4">
         <div class="flex justify-between items-center text-lg">
           <span class="font-semibold text-primary-black dark:text-white-text">Total</span>
-          <span class="font-black text-2xl text-yellow-accent font-display tabular-nums">${{ cart.total().toFixed(2) }}</span>
+          <span class="font-black text-2xl text-yellow-accent font-display tabular-nums">{{ cart.formatPrice(cart.total()) }}</span>
         </div>
         <button
           (click)="cart.checkoutWhatsApp()"

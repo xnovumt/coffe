@@ -1,5 +1,6 @@
-import { Component, input, inject } from '@angular/core';
+import { Component, input, computed, inject } from '@angular/core';
 import { CartService } from '../../services/cart.service';
+import { formatCOP } from '../../utils/currency';
 
 @Component({
   selector: 'app-product-card',
@@ -13,6 +14,7 @@ export class ProductCardComponent {
   readonly name = input.required<string>();
   readonly description = input.required<string>();
   readonly price = input.required<string | number>();
+  readonly formattedPrice = computed(() => formatCOP(this.price()));
 
   add(): void {
     this.cart.add(this.name(), this.price());

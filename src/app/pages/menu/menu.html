@@ -12,12 +12,12 @@
 
     <!-- Demo Mode / Fallback Indicator -->
     @if (isDemoMode()) {
-      <div class="max-w-4xl mx-auto mb-10 p-4 bg-yellow-accent/10 border border-yellow-accent/20 rounded-2xl flex items-center justify-between text-yellow-600 dark:text-yellow-400 text-sm font-semibold">
+      <div class="max-w-4xl mx-auto mb-10 p-4 bg-yellow-accent/10 border border-yellow-accent/20 rounded-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-yellow-600 dark:text-yellow-400 text-sm font-semibold">
         <div class="flex items-center space-x-3">
           <i class="fas fa-info-circle text-lg"></i>
-          <span>El servidor del menú está fuera de línea. Cargando menú demostrativo local.</span>
+          <span>Mostrando carta local en pesos colombianos (COP). Precios de referencia sujetos a actualización con el menú oficial.</span>
         </div>
-        <span class="px-2.5 py-1 bg-yellow-accent text-primary-black text-xs font-extrabold rounded-lg uppercase">Demo Mode</span>
+        <span class="self-start sm:self-auto px-2.5 py-1 bg-yellow-accent text-primary-black text-xs font-extrabold rounded-lg uppercase">COP · Demo</span>
       </div>
     }
 

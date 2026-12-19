@@ -1,5 +1,6 @@
 import { Injectable, signal, computed, effect, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { formatCOP } from '../utils/currency';
 
 export interface CartItem {
   name: string;
@@ -92,12 +93,16 @@ export class CartService {
   // Builds the order message and hands off to WhatsApp — no payment gateway required.
   checkoutWhatsApp(): void {
     if (!isPlatformBrowser(this.platformId) || this.items().length === 0) return;
-    const lines = this.items().map((i) => `• ${i.qty}x ${i.name} — $${(i.price * i.qty).toFixed(2)}`);
-    const msg = `¡Hola Coloquial! Quiero hacer este pedido:\n${lines.join('\n')}\n\nTotal: $${this.total().toFixed(2)}`;
+    const lines = this.items().map((i) => `• ${i.qty}x ${i.name} — ${formatCOP(i.price * i.qty)}`);
+    const msg = `¡Hola Coloquial! Quiero hacer este pedido:\n${lines.join('\n')}\n\nTotal: ${formatCOP(this.total())} COP`;
     window.open(
       `https://wa.me/${this.whatsappPhone}?text=${encodeURIComponent(msg)}`,
       '_blank',
       'noopener,noreferrer'
     );
+  }
+
+  formatPrice(value: number): string {
+    return formatCOP(value);
   }
 }
