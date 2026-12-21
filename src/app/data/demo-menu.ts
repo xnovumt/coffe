@@ -16,7 +16,12 @@ export const DEMO_MENU: Product[] = [
 
   { name: 'Pastel de Zanahoria', description: 'Húmedo bizcocho con nueces, especias y glaseado de queso crema.', price: 11000, category: 'Repostería y Snacks' },
   { name: 'Croissant de Mantequilla', description: 'Hojaldre crujiente horneado diariamente según receta francesa.', price: 7000, category: 'Repostería y Snacks' },
-  { name: 'Cheesecake de Frutos Rojos', description: 'Suave tarta de queso con base crujiente y coulis de bayas.', price: 12000, category: 'Repostería y Snacks' }
+  { name: 'Cheesecake de Frutos Rojos', description: 'Suave tarta de queso con base crujiente y coulis de bayas.', price: 12000, category: 'Repostería y Snacks' },
+
+  { name: 'Café de Origen Fresno — 250 g (En grano)', description: 'Cosecha del norte del Tolima (Fresno), tostado medio en grano entero para moler en casa.', price: 28000, category: 'Café en Grano' },
+  { name: 'Café de Origen Fresno — 250 g (Molido)', description: 'Café de especialidad de Fresno, Tolima. Indica tu método (espresso, prensa, V60 o AeroPress) al pedir.', price: 28000, category: 'Café en Grano' },
+  { name: 'Café de Origen Fresno — Libra 500 g (En grano)', description: 'Presentación de libra en grano entero de altura, notas dulces y balanceadas.', price: 52000, category: 'Café en Grano' },
+  { name: 'Café de Origen Fresno — Libra 500 g (Molido)', description: 'Presentación de libra molida al instante según tu cafetera o método favorito.', price: 52000, category: 'Café en Grano' }
 ];
 
 export const FEATURED_NAMES = [

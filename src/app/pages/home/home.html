@@ -59,6 +59,54 @@
   </div>
 </section>
 
+<!-- Take Home Coffee: Origin Fresno, Tolima -->
+<section class="py-20 px-6 bg-[#fbf7f1] dark:bg-[#17110d] border-t border-gray-200/70 dark:border-white/5 transition-colors duration-500">
+  <div class="container mx-auto max-w-6xl">
+    <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+      <span class="text-yellow-accent font-extrabold text-sm uppercase tracking-widest font-body">
+        Origen Fresno, Tolima
+      </span>
+      <h2 class="text-3xl md:text-5xl font-display font-black text-primary-black dark:text-white-text leading-tight">
+        Lleva Nuestro Café a Casa
+      </h2>
+      <p class="text-gray-600 dark:text-gray-300 font-body text-sm md:text-base">
+        Grano seleccionado de fincas del norte del Tolima en Fresno, disponible en grano entero o molido según tu método de preparación.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <app-product-card
+        name="Café de Origen Fresno — 250 g (En grano)"
+        description="Tostado medio en grano entero para conservar todo el aroma hasta el momento de moler."
+        [price]="28000"
+      ></app-product-card>
+
+      <app-product-card
+        name="Café de Origen Fresno — 250 g (Molido)"
+        description="Molido al momento para espresso, greca, prensa francesa, V60 o AeroPress."
+        [price]="28000"
+      ></app-product-card>
+
+      <app-product-card
+        name="Café de Origen Fresno — Libra 500 g (En grano)"
+        description="Presentación familiar de libra en grano entero de altura, notas dulces y balanceadas."
+        [price]="52000"
+      ></app-product-card>
+    </div>
+
+    <div class="text-center mt-12">
+      <a
+        routerLink="/menu"
+        [queryParams]="{ cat: 'Café en Grano' }"
+        class="inline-flex items-center gap-2 text-sm font-extrabold text-yellow-accent hover:underline"
+      >
+        <span>Ver todas las presentaciones de Café en Grano</span>
+        <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- Why Choose Us -->
 <section class="py-24 bg-white dark:bg-secondary-gray/10 border-t border-gray-100 dark:border-white/5 transition-colors duration-500">
   <div class="container mx-auto px-6">
