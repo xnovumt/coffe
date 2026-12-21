@@ -14,9 +14,13 @@ export class CartService {
   private readonly whatsappPhone = '573118332970';
   private readonly maxItems = 50;
   private readonly maxQtyPerItem = 99;
+  private addedToastTimer: ReturnType<typeof setTimeout> | null = null;
 
   readonly items = signal<CartItem[]>([]);
   readonly isOpen = signal(false);
+  readonly lastAdded = signal<string | null>(null);
+  readonly whatsappDirectUrl =
+    `https://wa.me/${this.whatsappPhone}?text=${encodeURIComponent('¡Hola Coloquial! Quiero consultar la carta o hacer un pedido.')}`;
 
   readonly count = computed(() => this.items().reduce((n, i) => n + i.qty, 0));
   readonly total = computed(() => this.items().reduce((s, i) => s + i.price * i.qty, 0));
@@ -71,6 +75,12 @@ export class CartService {
       if (items.length >= this.maxItems) return items;
       return [...items, { name: cleanName, price: p, qty: 1 }];
     });
+
+    this.lastAdded.set(cleanName);
+    if (this.addedToastTimer) clearTimeout(this.addedToastTimer);
+    this.addedToastTimer = setTimeout(() => {
+      this.lastAdded.set(null);
+    }, 2500);
   }
 
   setQty(name: string, qty: number): void {

@@ -5,6 +5,7 @@ import { filter, map, startWith } from 'rxjs';
 import { NavbarComponent } from './components/navbar/navbar';
 import { FooterComponent } from './components/footer/footer';
 import { CartDrawerComponent } from './components/cart-drawer/cart-drawer';
+import { CartService } from './services/cart.service';
 
 @Component({
   selector: 'app-root',
@@ -14,6 +15,7 @@ import { CartDrawerComponent } from './components/cart-drawer/cart-drawer';
 })
 export class App {
   private readonly router = inject(Router);
+  readonly cart = inject(CartService);
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(

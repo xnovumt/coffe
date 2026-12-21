@@ -10,3 +10,38 @@
   }
 </div>
 <app-cart-drawer></app-cart-drawer>
+
+<!-- Instant feedback toast when adding an item with + -->
+@if (cart.lastAdded(); as addedName) {
+  <div
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-20 sm:bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-primary-black dark:bg-white text-white dark:text-primary-black shadow-xl flex items-center gap-3 text-xs sm:text-sm font-semibold animate-fade-in whitespace-nowrap"
+  >
+    <i class="fas fa-check-circle text-yellow-accent" aria-hidden="true"></i>
+    <span>{{ addedName }} añadido al pedido</span>
+    <button
+      type="button"
+      (click)="cart.open()"
+      class="underline font-extrabold text-yellow-accent dark:text-primary-black hover:opacity-80"
+    >
+      Ver pedido
+    </button>
+  </div>
+}
+
+<!-- Floating cart pill on desktop/mobile pages outside /qr -->
+@if (!isQrRoute() && cart.count() > 0 && !cart.isOpen()) {
+  <button
+    type="button"
+    (click)="cart.open()"
+    class="fixed bottom-5 right-5 z-40 px-5 py-3.5 rounded-full bg-yellow-accent text-primary-black font-extrabold text-sm flex items-center gap-3 shadow-2xl hover:scale-105 active:scale-95 transition-transform"
+    [attr.aria-label]="'Abrir pedido, ' + cart.count() + ' artículos'"
+  >
+    <span class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-primary-black text-white text-xs flex items-center justify-center tabular-nums">
+      {{ cart.count() }}
+    </span>
+    <span>Ver pedido</span>
+    <span class="font-display text-base tabular-nums">{{ cart.formatPrice(cart.total()) }}</span>
+  </button>
+}
