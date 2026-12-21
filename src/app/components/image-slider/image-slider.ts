@@ -22,8 +22,8 @@ export class ImageSliderComponent implements OnInit, OnDestroy {
   readonly slides: Slide[] = [
     {
       image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80',
-      title: 'Tu Rincón de Café Perfecto',
-      description: 'Sumérgete en el aroma, saborea la tradición.',
+      title: 'Amor en estado líquido',
+      description: 'Coloquial · Tu rincón de café de especialidad en Mariquita, Tolima.',
       link: '/menu',
       buttonText: 'Explora Nuestro Menú'
     },
