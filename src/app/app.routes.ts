@@ -22,5 +22,9 @@ export const routes: Routes = [
     redirectTo: 'qr',
     pathMatch: 'full'
   },
+  {
+    path: 'kit-qr',
+    loadComponent: () => import('./pages/qr-kit/qr-kit').then((m) => m.QrKitComponent)
+  },
   { path: '**', redirectTo: '' }
 ];
