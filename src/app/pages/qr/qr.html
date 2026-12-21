@@ -71,13 +71,16 @@
     <section class="space-y-3" aria-label="Acciones principales">
       <a
         routerLink="/menu"
-        class="w-full py-4 px-5 rounded-2xl bg-yellow-accent text-primary-black font-extrabold text-base flex items-center justify-between shadow-md active:scale-[0.98] transition-transform"
+        class="w-full py-5 px-6 rounded-2xl bg-yellow-accent text-primary-black font-extrabold text-lg flex items-center justify-between shadow-lg hover:scale-[1.01] active:scale-[0.98] transition-transform"
       >
-        <span class="flex items-center gap-3">
-          <i class="fas fa-book-open text-lg" aria-hidden="true"></i>
-          Ver Carta Completa
+        <span class="flex items-center gap-3.5">
+          <i class="fas fa-book-open text-2xl" aria-hidden="true"></i>
+          <span>
+            <span class="block leading-tight">Ver Carta Completa</span>
+            <span class="block text-xs font-semibold opacity-80">Cafés, filtrados, frías y repostería</span>
+          </span>
         </span>
-        <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i>
+        <i class="fas fa-arrow-right text-base" aria-hidden="true"></i>
       </a>
 
       <div class="grid grid-cols-2 gap-3">
@@ -160,7 +163,9 @@
 
     <!-- Compact Secondary Links & Socials -->
     <footer class="pt-4 border-t border-gray-200/80 dark:border-white/10 space-y-4 text-center">
-      <div class="flex items-center justify-center gap-5 text-xs font-semibold text-gray-600 dark:text-gray-300">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-gray-600 dark:text-gray-300">
+        <a routerLink="/reconocimientos" class="hover:text-yellow-accent transition-colors">Reconocimientos</a>
+        <span class="text-gray-300 dark:text-white/20">·</span>
         <a routerLink="/about" class="hover:text-yellow-accent transition-colors">Nuestra Historia</a>
         <span class="text-gray-300 dark:text-white/20">·</span>
         <a routerLink="/contact" class="hover:text-yellow-accent transition-colors">Contacto</a>

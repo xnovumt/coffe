@@ -8,6 +8,10 @@ export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'menu', component: MenuComponent },
   { path: 'about', component: AboutComponent },
+  {
+    path: 'reconocimientos',
+    loadComponent: () => import('./pages/recognitions/recognitions').then((m) => m.RecognitionsComponent)
+  },
   { path: 'contact', component: ContactComponent },
   {
     path: 'qr',

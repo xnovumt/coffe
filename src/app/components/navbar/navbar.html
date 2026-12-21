@@ -25,6 +25,10 @@
           Nosotros
           <span class="absolute bottom-0 left-3 right-3 h-[2px] bg-yellow-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
         </a>
+        <a routerLink="/reconocimientos" routerLinkActive="text-yellow-accent font-semibold" class="relative px-3 py-2 text-sm font-medium tracking-wide hover:text-yellow-accent transition-colors duration-300 group">
+          Reconocimientos
+          <span class="absolute bottom-0 left-3 right-3 h-[2px] bg-yellow-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+        </a>
         <a routerLink="/contact" routerLinkActive="text-yellow-accent font-semibold" class="relative px-3 py-2 text-sm font-medium tracking-wide hover:text-yellow-accent transition-colors duration-300 group">
           Contacto
           <span class="absolute bottom-0 left-3 right-3 h-[2px] bg-yellow-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
@@ -96,6 +100,7 @@
         <a routerLink="/" (click)="closeMenu()" routerLinkActive="text-yellow-accent" [routerLinkActiveOptions]="{exact: true}" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">Inicio</a>
         <a routerLink="/menu" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">Menú</a>
         <a routerLink="/about" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">Nosotros</a>
+        <a routerLink="/reconocimientos" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">Reconocimientos</a>
         <a routerLink="/contact" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium hover:text-yellow-accent transition-colors">Contacto</a>
       </nav>
     </div>
