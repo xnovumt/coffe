@@ -9,5 +9,14 @@ export const routes: Routes = [
   { path: 'menu', component: MenuComponent },
   { path: 'about', component: AboutComponent },
   { path: 'contact', component: ContactComponent },
+  {
+    path: 'qr',
+    loadComponent: () => import('./pages/qr/qr').then((m) => m.QrComponent)
+  },
+  {
+    path: 'carta',
+    redirectTo: 'qr',
+    pathMatch: 'full'
+  },
   { path: '**', redirectTo: '' }
 ];

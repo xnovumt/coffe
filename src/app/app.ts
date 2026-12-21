@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map, startWith } from 'rxjs';
 import { NavbarComponent } from './components/navbar/navbar';
 import { FooterComponent } from './components/footer/footer';
 import { CartDrawerComponent } from './components/cart-drawer/cart-drawer';
@@ -10,4 +12,21 @@ import { CartDrawerComponent } from './components/cart-drawer/cart-drawer';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {}
+export class App {
+  private readonly router = inject(Router);
+
+  private readonly currentUrl = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+      startWith(this.router.url)
+    ),
+    { initialValue: this.router.url }
+  );
+
+  // Use a focused mobile layout (no full navbar/footer) on the QR hub route.
+  readonly isQrRoute = computed(() => {
+    const cleanPath = this.currentUrl().split('?')[0].split('#')[0];
+    return cleanPath === '/qr' || cleanPath === '/carta';
+  });
+}

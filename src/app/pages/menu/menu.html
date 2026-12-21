@@ -40,9 +40,33 @@
         </button>
       </div>
     } @else {
+      <!-- Category Filter Chips -->
+      <div class="max-w-6xl mx-auto mb-10 flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          (click)="selectCategory(null)"
+          [class]="!selectedCategory()
+            ? 'px-4 py-2 rounded-full text-xs font-extrabold bg-yellow-accent text-primary-black shadow-sm'
+            : 'px-4 py-2 rounded-full text-xs font-semibold bg-gray-100 dark:bg-secondary-gray/40 text-gray-600 dark:text-gray-300 hover:border-yellow-accent border border-transparent transition-colors'"
+        >
+          Todas
+        </button>
+        @for (cat of categoryNames(); track cat) {
+          <button
+            type="button"
+            (click)="selectCategory(cat)"
+            [class]="selectedCategory() === cat
+              ? 'px-4 py-2 rounded-full text-xs font-extrabold bg-yellow-accent text-primary-black shadow-sm'
+              : 'px-4 py-2 rounded-full text-xs font-semibold bg-gray-100 dark:bg-secondary-gray/40 text-gray-600 dark:text-gray-300 hover:border-yellow-accent border border-transparent transition-colors'"
+          >
+            {{ cat }}
+          </button>
+        }
+      </div>
+
       <!-- Menu Categories -->
       <div class="max-w-6xl mx-auto space-y-16">
-        @for (category of categoryNames(); track category) {
+        @for (category of visibleCategories(); track category) {
           <section class="space-y-8">
             <!-- Category Divider -->
             <div class="flex items-center space-x-4 border-b border-gray-100 dark:border-white/5 pb-4">

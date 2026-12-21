@@ -1,0 +1,218 @@
+<div class="min-h-screen bg-[#fbf7f1] dark:bg-[#17110d] text-primary-black dark:text-[#f5efe8] transition-colors duration-300 font-body">
+  <div class="mx-auto max-w-md px-5 pt-6 pb-28 space-y-6">
+    <!-- Compact utility bar: theme toggle + cart -->
+    <div class="flex items-center justify-between">
+      <a
+        routerLink="/"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-yellow-accent transition-colors"
+      >
+        <i class="fas fa-arrow-left text-[10px]" aria-hidden="true"></i>
+        <span>Sitio completo</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          (click)="themeService.toggle()"
+          class="w-10 h-10 rounded-full bg-white dark:bg-secondary-gray/60 border border-gray-200 dark:border-white/10 flex items-center justify-center shadow-sm hover:border-yellow-accent transition-colors"
+          [attr.aria-label]="themeService.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+        >
+          @if (themeService.isDark()) {
+            <i class="fas fa-sun text-sm text-yellow-accent" aria-hidden="true"></i>
+          } @else {
+            <i class="fas fa-moon text-sm text-primary-black" aria-hidden="true"></i>
+          }
+        </button>
+
+        <button
+          type="button"
+          (click)="cart.open()"
+          class="relative w-10 h-10 rounded-full bg-white dark:bg-secondary-gray/60 border border-gray-200 dark:border-white/10 flex items-center justify-center shadow-sm hover:border-yellow-accent transition-colors"
+          [attr.aria-label]="'Abrir carrito, ' + cart.count() + ' artículos'"
+        >
+          <i class="fas fa-mug-hot text-sm text-primary-black dark:text-white" aria-hidden="true"></i>
+          @if (cart.count() > 0) {
+            <span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-yellow-accent text-primary-black text-[11px] font-extrabold flex items-center justify-center leading-none tabular-nums">
+              {{ cart.count() }}
+            </span>
+          }
+        </button>
+      </div>
+    </div>
+
+    <!-- Brand Identity Card -->
+    <header class="text-center space-y-3 pt-2">
+      <div class="mx-auto w-20 h-20 rounded-full bg-yellow-accent flex items-center justify-center shadow-lg ring-4 ring-yellow-accent/20">
+        <img src="/coloquial_mark.svg" alt="Logo Coloquial" class="w-11 h-11 object-contain" />
+      </div>
+
+      <div class="space-y-1">
+        <h1 class="text-4xl font-display font-black tracking-wide text-primary-black dark:text-white-text">
+          Coloquial
+        </h1>
+        <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-yellow-accent">
+          Café de especialidad · Amor en estado líquido
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-gray-600 dark:text-gray-300">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-secondary-gray/40 border border-gray-200/80 dark:border-white/10">
+          <i class="fas fa-location-dot text-yellow-accent" aria-hidden="true"></i>
+          Carrera 2ª A #6-90 · Mariquita
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-secondary-gray/40 border border-gray-200/80 dark:border-white/10">
+          <i class="fas fa-clock text-yellow-accent" aria-hidden="true"></i>
+          L–D · 8:00 AM – 9:00 PM
+        </span>
+      </div>
+    </header>
+
+    <!-- Primary Thumb-Friendly Actions -->
+    <section class="space-y-3" aria-label="Acciones principales">
+      <a
+        routerLink="/menu"
+        class="w-full py-4 px-5 rounded-2xl bg-yellow-accent text-primary-black font-extrabold text-base flex items-center justify-between shadow-md active:scale-[0.98] transition-transform"
+      >
+        <span class="flex items-center gap-3">
+          <i class="fas fa-book-open text-lg" aria-hidden="true"></i>
+          Ver Carta Completa
+        </span>
+        <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i>
+      </a>
+
+      <div class="grid grid-cols-2 gap-3">
+        <a
+          [href]="whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-3.5 px-4 rounded-2xl bg-white dark:bg-secondary-gray/40 border border-gray-200 dark:border-white/10 font-bold text-sm flex items-center justify-center gap-2 shadow-sm hover:border-yellow-accent active:scale-[0.98] transition-all"
+        >
+          <i class="fab fa-whatsapp text-lg text-yellow-accent" aria-hidden="true"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a
+          [href]="mapsUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-3.5 px-4 rounded-2xl bg-white dark:bg-secondary-gray/40 border border-gray-200 dark:border-white/10 font-bold text-sm flex items-center justify-center gap-2 shadow-sm hover:border-yellow-accent active:scale-[0.98] transition-all"
+        >
+          <i class="fas fa-map-marked-alt text-base text-yellow-accent" aria-hidden="true"></i>
+          <span>Cómo llegar</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Quick Category Chips -->
+    <section class="space-y-2.5" aria-label="Categorías de la carta">
+      <h2 class="text-xs font-extrabold uppercase tracking-widest text-gray-500 dark:text-gray-400">
+        Explorar por categoría
+      </h2>
+      <div class="flex flex-wrap gap-2">
+        @for (category of categories(); track category) {
+          <a
+            routerLink="/menu"
+            [queryParams]="{ cat: category }"
+            class="px-3.5 py-2 rounded-full text-xs font-semibold bg-white dark:bg-secondary-gray/40 border border-gray-200 dark:border-white/10 hover:bg-yellow-accent hover:text-primary-black hover:border-yellow-accent transition-colors"
+          >
+            {{ category }}
+          </a>
+        }
+      </div>
+    </section>
+
+    <!-- Featured / Most Ordered with 1-Tap Add -->
+    <section class="space-y-3" aria-label="Los más pedidos">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-xl font-display font-bold text-primary-black dark:text-white-text">
+          Los más pedidos
+        </h2>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+          Precios COP
+        </span>
+      </div>
+
+      <div class="space-y-2.5">
+        @for (item of featured(); track item.name) {
+          <article class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-secondary-gray/40 border border-gray-200/80 dark:border-white/10 shadow-sm">
+            <div class="min-w-0">
+              <h3 class="font-bold text-sm text-primary-black dark:text-white-text truncate">
+                {{ item.name }}
+              </h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">
+                {{ item.description }}
+              </p>
+              <p class="text-sm font-black text-yellow-accent font-display tabular-nums mt-1">
+                {{ priceLabel(item.price) }}
+              </p>
+            </div>
+            <button
+              type="button"
+              (click)="addToCart(item)"
+              [attr.aria-label]="'Añadir ' + item.name + ' al pedido'"
+              class="shrink-0 w-11 h-11 rounded-full bg-primary-black dark:bg-white/10 text-white hover:bg-yellow-accent hover:text-primary-black active:scale-90 flex items-center justify-center transition-all shadow"
+            >
+              <i class="fas fa-plus text-xs" aria-hidden="true"></i>
+            </button>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- Compact Secondary Links & Socials -->
+    <footer class="pt-4 border-t border-gray-200/80 dark:border-white/10 space-y-4 text-center">
+      <div class="flex items-center justify-center gap-5 text-xs font-semibold text-gray-600 dark:text-gray-300">
+        <a routerLink="/about" class="hover:text-yellow-accent transition-colors">Nuestra Historia</a>
+        <span class="text-gray-300 dark:text-white/20">·</span>
+        <a routerLink="/contact" class="hover:text-yellow-accent transition-colors">Contacto</a>
+      </div>
+
+      <div class="flex items-center justify-center gap-3">
+        <a
+          href="https://www.instagram.com/coloquialcoffee"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          class="w-10 h-10 rounded-full bg-white dark:bg-secondary-gray/50 border border-gray-200 dark:border-white/10 flex items-center justify-center hover:bg-yellow-accent hover:text-primary-black hover:border-yellow-accent transition-colors"
+        >
+          <i class="fab fa-instagram text-base" aria-hidden="true"></i>
+        </a>
+        <a
+          href="https://www.facebook.com/coloquialcafe"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+          class="w-10 h-10 rounded-full bg-white dark:bg-secondary-gray/50 border border-gray-200 dark:border-white/10 flex items-center justify-center hover:bg-yellow-accent hover:text-primary-black hover:border-yellow-accent transition-colors"
+        >
+          <i class="fab fa-facebook-f text-base" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <p class="text-[11px] text-gray-500 dark:text-gray-400">
+        Escanea y comparte · <a routerLink="/" class="underline hover:text-yellow-accent">Coloquial Coffee</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Sticky bottom checkout bar (visible once cart has items) -->
+  @if (cart.count() > 0) {
+    <div class="fixed bottom-4 left-0 right-0 z-40 px-4 pointer-events-none">
+      <div class="mx-auto max-w-md pointer-events-auto">
+        <button
+          type="button"
+          (click)="cart.open()"
+          class="w-full py-3.5 px-5 rounded-2xl bg-primary-black dark:bg-yellow-accent text-white dark:text-primary-black font-extrabold text-sm flex items-center justify-between shadow-2xl active:scale-[0.98] transition-transform"
+        >
+          <span class="flex items-center gap-2.5">
+            <span class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-yellow-accent dark:bg-primary-black text-primary-black dark:text-white text-xs flex items-center justify-center tabular-nums">
+              {{ cart.count() }}
+            </span>
+            <span>Ver pedido</span>
+          </span>
+          <span class="font-display text-base tabular-nums">
+            {{ cart.formatPrice(cart.total()) }}
+          </span>
+        </button>
+      </div>
+    </div>
+  }
+</div>
