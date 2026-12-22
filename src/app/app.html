@@ -19,13 +19,13 @@
     class="fixed bottom-24 sm:bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-primary-black dark:bg-white text-white dark:text-primary-black shadow-xl flex items-center gap-3 text-xs sm:text-sm font-semibold animate-fade-in whitespace-nowrap"
   >
     <i class="fas fa-check-circle text-yellow-accent" aria-hidden="true"></i>
-    <span>{{ addedName }} añadido al pedido</span>
+    <span>{{ i18n.tText(addedName) }} {{ i18n.t('toast.added') }}</span>
     <button
       type="button"
       (click)="cart.open()"
       class="underline font-extrabold text-yellow-accent dark:text-primary-black hover:opacity-80"
     >
-      Ver pedido
+      {{ i18n.t('fab.viewOrder') }}
     </button>
   </div>
 }
@@ -38,18 +38,18 @@
       @if (!isMenuRoute()) {
         <a
           routerLink="/menu"
-          aria-label="Ver carta completa"
+          [attr.aria-label]="i18n.t('fab.menuAria')"
           class="h-10 px-3.5 rounded-full bg-primary-black/95 dark:bg-white/95 text-white dark:text-primary-black border border-white/15 dark:border-black/10 shadow-lg backdrop-blur-sm inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider active:scale-95 transition-transform"
         >
           <i class="fas fa-book-open text-yellow-accent dark:text-primary-black text-xs" aria-hidden="true"></i>
-          <span>Carta</span>
+          <span>{{ i18n.t('fab.menu') }}</span>
         </a>
       }
       <a
         [href]="cart.whatsappDirectUrl"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Escribir por WhatsApp"
+        [attr.aria-label]="i18n.t('fab.whatsappAria')"
         class="w-10 h-10 rounded-full bg-[#25D366] text-white shadow-lg flex items-center justify-center active:scale-95 transition-transform"
       >
         <i class="fab fa-whatsapp text-xl" aria-hidden="true"></i>
@@ -62,12 +62,12 @@
         type="button"
         (click)="cart.open()"
         class="px-4 sm:px-5 py-3 rounded-full bg-yellow-accent text-primary-black font-extrabold text-xs sm:text-sm flex items-center gap-2.5 shadow-2xl hover:scale-105 active:scale-95 transition-transform"
-        [attr.aria-label]="'Abrir pedido, ' + cart.count() + ' artículos'"
+        [attr.aria-label]="i18n.t('nav.openCart') + ', ' + cart.count() + ' ' + i18n.t('nav.items')"
       >
         <span class="min-w-[20px] h-[20px] px-1.5 rounded-full bg-primary-black text-white text-[11px] flex items-center justify-center tabular-nums">
           {{ cart.count() }}
         </span>
-        <span>Ver pedido</span>
+        <span>{{ i18n.t('fab.viewOrder') }}</span>
         <span class="font-display text-sm sm:text-base tabular-nums">{{ cart.formatPrice(cart.total()) }}</span>
       </button>
     }

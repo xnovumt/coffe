@@ -1,6 +1,6 @@
 <div class="relative w-full h-[600px] overflow-hidden bg-primary-black">
   <!-- Stacked background layers crossfade by opacity (no flash-to-black) -->
-  @for (slide of slides; track $index) {
+  @for (slide of slides(); track $index) {
     <div
       class="absolute inset-0 w-full h-full bg-cover bg-center scale-105 transition-opacity duration-700 ease-in-out"
       [class.opacity-100]="$index === currentIndex()"
@@ -17,7 +17,7 @@
   <div class="absolute inset-0 flex items-center justify-center px-6 z-20">
     <div class="text-center text-white-text max-w-5xl space-y-6">
       <p class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-yellow-accent drop-shadow select-none">
-        Coloquial · Café de Especialidad
+        {{ i18n.t('slider.eyebrow') }}
       </p>
       <h1 class="text-5xl sm:text-7xl md:text-8xl font-display font-black tracking-tight leading-none drop-shadow-xl select-none">
         {{ currentSlide().title }}
@@ -41,11 +41,11 @@
 
   <!-- Slide Indicators / Dots -->
   <div class="absolute bottom-8 left-0 right-0 flex justify-center space-x-3 z-30">
-    @for (slide of slides; track $index) {
+    @for (slide of slides(); track $index) {
       <button
         (click)="goToSlide($index)"
         [class]="'w-3 h-3 rounded-full cursor-pointer transition-all duration-300 ' + ($index === currentIndex() ? 'bg-yellow-accent scale-125 w-8' : 'bg-white/40 hover:bg-white/80')"
-        [attr.aria-label]="'Ir a diapositiva ' + ($index + 1)"
+        [attr.aria-label]="i18n.t('slider.dot') + ' ' + ($index + 1)"
       ></button>
     }
   </div>
@@ -54,14 +54,14 @@
   <button
     (click)="prevSlide()"
     class="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/30 hover:bg-yellow-accent hover:text-primary-black text-white rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-sm hover:scale-110 active:scale-90 border border-white/10 z-30"
-    aria-label="Diapositiva anterior"
+    [attr.aria-label]="i18n.t('slider.prev')"
   >
     <i class="fas fa-chevron-left text-lg"></i>
   </button>
   <button
     (click)="nextSlide()"
     class="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/30 hover:bg-yellow-accent hover:text-primary-black text-white rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-sm hover:scale-110 active:scale-90 border border-white/10 z-30"
-    aria-label="Siguiente diapositiva"
+    [attr.aria-label]="i18n.t('slider.next')"
   >
     <i class="fas fa-chevron-right text-lg"></i>
   </button>

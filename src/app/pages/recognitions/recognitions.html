@@ -3,13 +3,13 @@
   <section class="bg-topo-subtle py-20 px-6 bg-gray-50 dark:bg-secondary-gray/10 text-center">
     <div class="relative z-10 container mx-auto max-w-3xl space-y-4">
       <span class="text-yellow-accent font-extrabold text-sm uppercase tracking-widest">
-        Orgullo Tolimense
+        {{ i18n.t('rec.eyebrow') }}
       </span>
       <h1 class="text-4xl md:text-6xl font-display font-black text-primary-black dark:text-white-text leading-tight">
-        Reconocimientos y Cultura Cafetera
+        {{ i18n.t('rec.title') }}
       </h1>
       <p class="text-gray-600 dark:text-gray-300 text-base md:text-lg leading-relaxed">
-        Cada taza cuenta una historia de constancia, semillero familiar y representación de San Sebastián de Mariquita en escenarios regionales y nacionales.
+        {{ i18n.t('rec.sub') }}
       </p>
     </div>
   </section>
@@ -19,18 +19,18 @@
     <div class="relative z-10 container mx-auto max-w-6xl space-y-10">
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-gray-100 dark:border-white/10 pb-4">
         <div>
-          <span class="text-yellow-accent font-extrabold text-xs uppercase tracking-widest">Trayectoria</span>
+          <span class="text-yellow-accent font-extrabold text-xs uppercase tracking-widest">{{ i18n.t('rec.awardsEyebrow') }}</span>
           <h2 class="text-3xl font-display font-bold text-primary-black dark:text-white-text">
-            Premios y Competencias
+            {{ i18n.t('rec.awardsTitle') }}
           </h2>
         </div>
         <p class="text-xs text-gray-500 dark:text-gray-400">
-          Barismo, Arte Latte, AeroPress y Catación
+          {{ i18n.t('rec.awardsNote') }}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        @for (award of awards; track award.title) {
+        @for (award of awards(); track award.title) {
           <article class="p-6 rounded-3xl bg-white dark:bg-secondary-gray/20 border border-gray-200/80 dark:border-white/10 shadow-sm hover:shadow-xl hover:border-yellow-accent/30 transition-all duration-300 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -62,14 +62,14 @@
   <section class="bg-topo-subtle py-16 px-6 bg-gray-50 dark:bg-secondary-gray/10 border-y border-gray-100 dark:border-white/5">
     <div class="relative z-10 container mx-auto max-w-5xl space-y-10">
       <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-yellow-accent font-extrabold text-xs uppercase tracking-widest">Comunidad</span>
+        <span class="text-yellow-accent font-extrabold text-xs uppercase tracking-widest">{{ i18n.t('rec.impactEyebrow') }}</span>
         <h2 class="text-3xl md:text-4xl font-display font-black text-primary-black dark:text-white-text">
-          Reconocimiento Social y Cultural
+          {{ i18n.t('rec.impactTitle') }}
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        @for (pillar of culturalPillars; track pillar.title) {
+        @for (pillar of culturalPillars(); track pillar.title) {
           <div class="bg-white dark:bg-primary-black p-8 rounded-3xl border border-gray-100 dark:border-white/10 shadow-sm space-y-4">
             <div class="w-12 h-12 rounded-2xl bg-yellow-accent/15 text-yellow-accent flex items-center justify-center">
               <i [class]="'fas ' + pillar.icon + ' text-xl'" aria-hidden="true"></i>
@@ -90,17 +90,17 @@
   <section class="bg-topo-subtle py-16 px-6">
     <div class="relative z-10 container mx-auto max-w-5xl space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-yellow-accent font-extrabold text-xs uppercase tracking-widest">Respaldo</span>
+        <span class="text-yellow-accent font-extrabold text-xs uppercase tracking-widest">{{ i18n.t('rec.partnersEyebrow') }}</span>
         <h2 class="text-3xl font-display font-black text-primary-black dark:text-white-text">
-          Patrocinadores, Aliados y Medios
+          {{ i18n.t('rec.partnersTitle') }}
         </h2>
         <p class="text-sm text-gray-500 dark:text-gray-400">
-          Espacios institucionales, ferias cafeteras y medios que han respaldado y visibilizado nuestra labor.
+          {{ i18n.t('rec.partnersSub') }}
         </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        @for (partner of institutionalPartners; track partner.name) {
+        @for (partner of institutionalPartners(); track partner.name) {
           <div class="p-5 rounded-2xl bg-white dark:bg-secondary-gray/20 border border-gray-200/80 dark:border-white/10 shadow-sm flex items-start gap-4">
             <span class="w-10 h-10 rounded-xl bg-yellow-accent/15 text-yellow-accent flex items-center justify-center shrink-0">
               <i class="fas fa-handshake text-base" aria-hidden="true"></i>
@@ -122,13 +122,13 @@
           routerLink="/menu"
           class="bg-yellow-accent text-primary-black font-extrabold py-3.5 px-8 rounded-xl hover:scale-105 active:scale-95 transition-transform shadow-md text-sm"
         >
-          Explorar la Carta
+          {{ i18n.t('rec.ctaMenu') }}
         </a>
         <a
           routerLink="/qr"
           class="bg-primary-black dark:bg-white text-white-text dark:text-primary-black font-extrabold py-3.5 px-8 rounded-xl hover:bg-yellow-accent hover:text-primary-black transition-colors text-sm"
         >
-          Ir a Vista Móvil QR
+          {{ i18n.t('rec.ctaQr') }}
         </a>
       </div>
     </div>

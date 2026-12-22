@@ -6,6 +6,7 @@ import { NavbarComponent } from './components/navbar/navbar';
 import { FooterComponent } from './components/footer/footer';
 import { CartDrawerComponent } from './components/cart-drawer/cart-drawer';
 import { CartService } from './services/cart.service';
+import { LanguageService } from './services/language.service';
 
 @Component({
   selector: 'app-root',
@@ -16,6 +17,7 @@ import { CartService } from './services/cart.service';
 export class App {
   private readonly router = inject(Router);
   readonly cart = inject(CartService);
+  readonly i18n = inject(LanguageService);
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(

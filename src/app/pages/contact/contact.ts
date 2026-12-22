@@ -1,6 +1,7 @@
 import { Component, signal, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ContactService } from '../../services/contact.service';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-contact',
@@ -10,6 +11,7 @@ import { ContactService } from '../../services/contact.service';
 })
 export class ContactComponent {
   private readonly contactService = inject(ContactService);
+  readonly i18n = inject(LanguageService);
 
   readonly submitting = signal(false);
   readonly formSubmitted = signal(false);
@@ -45,7 +47,7 @@ export class ContactComponent {
         }, 6000);
       },
       error: () => {
-        this.submitError.set('No pudimos enviar el mensaje en este momento. Intenta por WhatsApp o redes sociales.');
+        this.submitError.set(this.i18n.t('contact.error'));
         this.submitting.set(false);
       }
     });

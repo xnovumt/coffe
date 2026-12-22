@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ImageSliderComponent } from '../../components/image-slider/image-slider';
 import { ProductCardComponent } from '../../components/product-card/product-card';
 import { CardRopesComponent } from '../../components/card-ropes/card-ropes';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-home',
@@ -13,6 +14,7 @@ import { CardRopesComponent } from '../../components/card-ropes/card-ropes';
 })
 export class HomeComponent {
   private readonly sanitizer = inject(DomSanitizer);
+  readonly i18n = inject(LanguageService);
 
   readonly address = 'Carrera 2ª A #6-90, San Sebastián de Mariquita, Tolima';
   readonly directionsUrl =
@@ -25,16 +27,26 @@ export class HomeComponent {
   readonly mapMode = signal<'map' | 'satellite'>('map');
   readonly addressCopied = signal(false);
 
-  private readonly embedUrls: Record<'map' | 'satellite', SafeResourceUrl> = {
-    map: this.sanitizer.bypassSecurityTrustResourceUrl(
-      'https://www.google.com/maps?q=Coloquial+Coffee,+Carrera+2A+%236-90,+San+Sebasti%C3%A1n+de+Mariquita,+Tolima,+Colombia&hl=es&t=m&z=17&output=embed'
-    ),
-    satellite: this.sanitizer.bypassSecurityTrustResourceUrl(
-      'https://www.google.com/maps?q=Coloquial+Coffee,+Carrera+2A+%236-90,+San+Sebasti%C3%A1n+de+Mariquita,+Tolima,+Colombia&hl=es&t=k&z=18&output=embed'
-    )
+  private readonly embedUrls: Record<'es' | 'en', Record<'map' | 'satellite', SafeResourceUrl>> = {
+    es: {
+      map: this.sanitizer.bypassSecurityTrustResourceUrl(
+        'https://www.google.com/maps?q=Coloquial+Coffee,+Carrera+2A+%236-90,+San+Sebasti%C3%A1n+de+Mariquita,+Tolima,+Colombia&hl=es&t=m&z=17&output=embed'
+      ),
+      satellite: this.sanitizer.bypassSecurityTrustResourceUrl(
+        'https://www.google.com/maps?q=Coloquial+Coffee,+Carrera+2A+%236-90,+San+Sebasti%C3%A1n+de+Mariquita,+Tolima,+Colombia&hl=es&t=k&z=18&output=embed'
+      )
+    },
+    en: {
+      map: this.sanitizer.bypassSecurityTrustResourceUrl(
+        'https://www.google.com/maps?q=Coloquial+Coffee,+Carrera+2A+%236-90,+San+Sebasti%C3%A1n+de+Mariquita,+Tolima,+Colombia&hl=en&t=m&z=17&output=embed'
+      ),
+      satellite: this.sanitizer.bypassSecurityTrustResourceUrl(
+        'https://www.google.com/maps?q=Coloquial+Coffee,+Carrera+2A+%236-90,+San+Sebasti%C3%A1n+de+Mariquita,+Tolima,+Colombia&hl=en&t=k&z=18&output=embed'
+      )
+    }
   };
 
-  readonly activeMapUrl = computed(() => this.embedUrls[this.mapMode()]);
+  readonly activeMapUrl = computed(() => this.embedUrls[this.i18n.lang()][this.mapMode()]);
   readonly isOpenNow: boolean = this.computeIsOpenNow();
 
   setMapMode(mode: 'map' | 'satellite'): void {

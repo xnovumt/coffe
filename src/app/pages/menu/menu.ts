@@ -5,6 +5,7 @@ import { map } from 'rxjs';
 import { MenuService, Product } from '../../services/menu.service';
 import { ProductCardComponent } from '../../components/product-card/product-card';
 import { DEMO_MENU } from '../../data/demo-menu';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-menu',
@@ -16,6 +17,7 @@ export class MenuComponent implements OnInit {
   private readonly menuService = inject(MenuService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  readonly i18n = inject(LanguageService);
 
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);

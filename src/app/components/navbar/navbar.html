@@ -11,37 +11,65 @@
     </a>
 
     <!-- Nav Links & Actions -->
-    <div class="flex items-center space-x-8">
+    <div class="flex items-center space-x-3 md:space-x-8">
       <div class="hidden md:flex items-center space-x-2">
         <a routerLink="/" routerLinkActive="text-yellow-accent font-semibold" [routerLinkActiveOptions]="{exact: true}" class="relative px-3 py-2 text-sm font-medium tracking-wide hover:text-yellow-accent transition-colors duration-300 group">
-          Inicio
+          {{ i18n.t('nav.home') }}
           <span class="absolute bottom-0 left-3 right-3 h-[2px] bg-yellow-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
         </a>
         <a routerLink="/menu" routerLinkActive="text-yellow-accent font-semibold" class="relative px-3 py-2 text-sm font-medium tracking-wide hover:text-yellow-accent transition-colors duration-300 group">
-          Menú
+          {{ i18n.t('nav.menu') }}
           <span class="absolute bottom-0 left-3 right-3 h-[2px] bg-yellow-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
         </a>
         <a routerLink="/about" routerLinkActive="text-yellow-accent font-semibold" class="relative px-3 py-2 text-sm font-medium tracking-wide hover:text-yellow-accent transition-colors duration-300 group">
-          Nosotros
+          {{ i18n.t('nav.about') }}
           <span class="absolute bottom-0 left-3 right-3 h-[2px] bg-yellow-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
         </a>
         <a routerLink="/reconocimientos" routerLinkActive="text-yellow-accent font-semibold" class="relative px-3 py-2 text-sm font-medium tracking-wide hover:text-yellow-accent transition-colors duration-300 group">
-          Reconocimientos
+          {{ i18n.t('nav.awards') }}
           <span class="absolute bottom-0 left-3 right-3 h-[2px] bg-yellow-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
         </a>
         <a routerLink="/contact" routerLinkActive="text-yellow-accent font-semibold" class="relative px-3 py-2 text-sm font-medium tracking-wide hover:text-yellow-accent transition-colors duration-300 group">
-          Contacto
+          {{ i18n.t('nav.contact') }}
           <span class="absolute bottom-0 left-3 right-3 h-[2px] bg-yellow-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
         </a>
       </div>
 
-      <!-- Theme Toggle & Action -->
-      <div class="flex items-center space-x-4">
+      <!-- Language Switch, Theme Toggle & Action -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <!-- Compact ES | EN Switch -->
+        <div
+          role="group"
+          [attr.aria-label]="i18n.t('nav.langAria')"
+          class="inline-flex items-center rounded-full bg-gray-100 dark:bg-secondary-gray p-0.5 border border-gray-200/80 dark:border-white/10 shrink-0"
+        >
+          <button
+            type="button"
+            (click)="i18n.setLang('es')"
+            [attr.aria-pressed]="!i18n.isEn()"
+            [class]="!i18n.isEn()
+              ? 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-yellow-accent text-primary-black transition-colors cursor-pointer'
+              : 'px-2 py-0.5 rounded-full text-[10px] font-semibold text-gray-600 dark:text-gray-300 hover:text-primary-black dark:hover:text-white transition-colors cursor-pointer'"
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            (click)="i18n.setLang('en')"
+            [attr.aria-pressed]="i18n.isEn()"
+            [class]="i18n.isEn()
+              ? 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-yellow-accent text-primary-black transition-colors cursor-pointer'
+              : 'px-2 py-0.5 rounded-full text-[10px] font-semibold text-gray-600 dark:text-gray-300 hover:text-primary-black dark:hover:text-white transition-colors cursor-pointer'"
+          >
+            EN
+          </button>
+        </div>
+
         <!-- Cart -->
         <button
           (click)="cart.open()"
-          class="relative w-11 h-11 flex items-center justify-center rounded-lg hover:text-yellow-accent transition-colors duration-300"
-          [attr.aria-label]="'Abrir carrito, ' + cart.count() + ' artículos'"
+          class="relative w-10 h-10 flex items-center justify-center rounded-lg hover:text-yellow-accent transition-colors duration-300 cursor-pointer"
+          [attr.aria-label]="i18n.t('nav.openCart') + ', ' + cart.count() + ' ' + i18n.t('nav.items')"
         >
           <i class="fas fa-mug-hot text-lg"></i>
           @if (cart.count() > 0) {
@@ -54,12 +82,12 @@
         <!-- Toggle Switch -->
         <button
           (click)="themeService.toggle()"
-          class="relative w-12 h-6 rounded-full bg-gray-200 dark:bg-secondary-gray p-1 transition-colors duration-300 shadow-inner"
-          [attr.aria-label]="themeService.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+          class="relative w-11 h-6 rounded-full bg-gray-200 dark:bg-secondary-gray p-1 transition-colors duration-300 shadow-inner shrink-0 cursor-pointer"
+          [attr.aria-label]="themeService.isDark() ? i18n.t('nav.lightMode') : i18n.t('nav.darkMode')"
         >
           <div
             class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white dark:bg-yellow-accent flex items-center justify-center shadow-md transform transition-transform duration-300"
-            [class.translate-x-6]="themeService.isDark()"
+            [class.translate-x-5]="themeService.isDark()"
           >
             @if (themeService.isDark()) {
               <i class="fas fa-moon text-[10px] text-primary-black"></i>
@@ -82,8 +110,8 @@
         <!-- Mobile hamburger (hidden on desktop) -->
         <button
           (click)="toggleMenu()"
-          class="md:hidden w-11 h-11 -mr-2 flex items-center justify-center rounded-lg hover:text-yellow-accent transition-colors duration-300"
-          [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+          class="md:hidden w-10 h-10 -mr-2 flex items-center justify-center rounded-lg hover:text-yellow-accent transition-colors duration-300"
+          [attr.aria-label]="menuOpen() ? i18n.t('nav.closeMenu') : i18n.t('nav.openMenu')"
           [attr.aria-expanded]="menuOpen()"
           aria-controls="mobile-menu"
         >
@@ -97,11 +125,11 @@
   @if (menuOpen()) {
     <div id="mobile-menu" class="md:hidden border-t border-gray-200/50 dark:border-white/10 bg-white/95 dark:bg-primary-black/95 backdrop-blur-md">
       <nav class="container mx-auto px-6 py-3 flex flex-col">
-        <a routerLink="/" (click)="closeMenu()" routerLinkActive="text-yellow-accent" [routerLinkActiveOptions]="{exact: true}" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">Inicio</a>
-        <a routerLink="/menu" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">Menú</a>
-        <a routerLink="/about" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">Nosotros</a>
-        <a routerLink="/reconocimientos" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">Reconocimientos</a>
-        <a routerLink="/contact" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium hover:text-yellow-accent transition-colors">Contacto</a>
+        <a routerLink="/" (click)="closeMenu()" routerLinkActive="text-yellow-accent" [routerLinkActiveOptions]="{exact: true}" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">{{ i18n.t('nav.home') }}</a>
+        <a routerLink="/menu" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">{{ i18n.t('nav.menu') }}</a>
+        <a routerLink="/about" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">{{ i18n.t('nav.about') }}</a>
+        <a routerLink="/reconocimientos" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium border-b border-gray-100 dark:border-white/5 hover:text-yellow-accent transition-colors">{{ i18n.t('nav.awards') }}</a>
+        <a routerLink="/contact" (click)="closeMenu()" routerLinkActive="text-yellow-accent" class="py-3 text-base font-medium hover:text-yellow-accent transition-colors">{{ i18n.t('nav.contact') }}</a>
       </nav>
     </div>
   }

@@ -1,12 +1,12 @@
 <div class="bg-topo-subtle bg-[#fbf7f1] dark:bg-primary-black transition-colors duration-500 min-h-screen font-body py-12 px-6">
   <div class="relative z-10 container mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
-      <span class="text-yellow-accent font-extrabold text-sm uppercase tracking-widest font-body">Nuestra Carta</span>
+      <span class="text-yellow-accent font-extrabold text-sm uppercase tracking-widest font-body">{{ i18n.t('menu.eyebrow') }}</span>
       <h1 class="text-4xl md:text-5xl font-display font-black text-primary-black dark:text-white-text leading-tight">
-        Nuestro Menú Completo
+        {{ i18n.t('menu.title') }}
       </h1>
       <p class="text-gray-500 dark:text-gray-400 font-body">
-        Explora nuestra selección de cafés cultivados con amor y nuestra repostería horneada fresca cada mañana.
+        {{ i18n.t('menu.sub') }}
       </p>
     </div>
 
@@ -15,7 +15,7 @@
       <div class="max-w-4xl mx-auto mb-10 p-4 bg-yellow-accent/10 border border-yellow-accent/20 rounded-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-yellow-600 dark:text-yellow-400 text-sm font-semibold">
         <div class="flex items-center space-x-3">
           <i class="fas fa-info-circle text-lg"></i>
-          <span>Mostrando carta local en pesos colombianos (COP). Precios de referencia sujetos a actualización con el menú oficial.</span>
+          <span>{{ i18n.t('menu.demoMsg') }}</span>
         </div>
         <span class="self-start sm:self-auto px-2.5 py-1 bg-yellow-accent text-primary-black text-xs font-extrabold rounded-lg uppercase">COP · Demo</span>
       </div>
@@ -25,7 +25,7 @@
     @if (loading()) {
       <div class="flex flex-col items-center justify-center py-20 space-y-4">
         <div class="w-12 h-12 border-4 border-yellow-accent border-t-transparent rounded-full animate-spin"></div>
-        <p class="text-gray-500 dark:text-gray-400 font-medium">Cargando nuestro delicioso menú...</p>
+        <p class="text-gray-500 dark:text-gray-400 font-medium">{{ i18n.t('menu.loading') }}</p>
       </div>
     } @else if (error() && !menu().length) {
       <!-- Error State (only shown if not even demo data is present) -->
@@ -36,7 +36,7 @@
           (click)="ngOnInit()"
           class="bg-yellow-accent text-primary-black font-extrabold py-3 px-8 rounded-xl hover:scale-105 active:scale-95 transition-transform"
         >
-          Reintentar Cargar
+          {{ i18n.t('menu.retry') }}
         </button>
       </div>
     } @else {
@@ -49,7 +49,7 @@
             ? 'px-4 py-2 rounded-full text-xs font-extrabold bg-yellow-accent text-primary-black shadow-sm'
             : 'px-4 py-2 rounded-full text-xs font-semibold bg-gray-100 dark:bg-secondary-gray/40 text-gray-600 dark:text-gray-300 hover:border-yellow-accent border border-transparent transition-colors'"
         >
-          Todas
+          {{ i18n.t('menu.all') }}
         </button>
         @for (cat of categoryNames(); track cat) {
           <button
@@ -59,7 +59,7 @@
               ? 'px-4 py-2 rounded-full text-xs font-extrabold bg-yellow-accent text-primary-black shadow-sm'
               : 'px-4 py-2 rounded-full text-xs font-semibold bg-gray-100 dark:bg-secondary-gray/40 text-gray-600 dark:text-gray-300 hover:border-yellow-accent border border-transparent transition-colors'"
           >
-            {{ cat }}
+            {{ i18n.tText(cat) }}
           </button>
         }
       </div>
@@ -72,10 +72,10 @@
             <div class="flex items-center space-x-4 border-b border-gray-100 dark:border-white/5 pb-4">
               <span class="w-2.5 h-6 bg-yellow-accent rounded-full"></span>
               <h2 class="text-2xl md:text-3xl font-bold font-display text-primary-black dark:text-white-text">
-                {{ category }}
+                {{ i18n.tText(category) }}
               </h2>
               <span class="text-xs font-semibold px-2 py-0.5 rounded bg-gray-100 dark:bg-secondary-gray/50 text-gray-400 dark:text-gray-500 font-body">
-                {{ categorizedMenu()[category].length }} ítems
+                {{ categorizedMenu()[category].length }} {{ i18n.t('menu.items') }}
               </span>
             </div>
 

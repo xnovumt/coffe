@@ -1,5 +1,6 @@
 import { Component, input, computed, inject } from '@angular/core';
 import { CartService } from '../../services/cart.service';
+import { LanguageService } from '../../services/language.service';
 import { formatCOP } from '../../utils/currency';
 import { CardRopesComponent } from '../card-ropes/card-ropes';
 
@@ -11,6 +12,7 @@ import { CardRopesComponent } from '../card-ropes/card-ropes';
 })
 export class ProductCardComponent {
   private readonly cart = inject(CartService);
+  readonly i18n = inject(LanguageService);
 
   readonly name = input.required<string>();
   readonly description = input.required<string>();

@@ -17,7 +17,7 @@
       <div class="flex items-center justify-between gap-2">
         @if (tag()) {
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-yellow-accent font-body">
-            {{ tag() }}
+            {{ i18n.tText(tag()!) }}
           </span>
         } @else {
           <span></span>
@@ -25,7 +25,7 @@
 
         @if (highlight()) {
           <span class="px-2.5 py-0.5 rounded-full bg-yellow-accent/15 text-yellow-accent text-[10px] font-extrabold uppercase tracking-wider">
-            {{ highlight() }}
+            {{ i18n.tText(highlight()!) }}
           </span>
         }
       </div>
@@ -34,10 +34,10 @@
     <!-- Title & description -->
     <div class="space-y-2">
       <h3 class="text-xl font-bold font-display text-primary-black dark:text-white-text group-hover:text-yellow-accent transition-colors duration-300 leading-snug">
-        {{ name() }}
+        {{ i18n.tText(name()) }}
       </h3>
       <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed font-body">
-        {{ description() }}
+        {{ i18n.tText(description()) }}
       </p>
     </div>
 
@@ -46,7 +46,7 @@
       <div class="flex flex-wrap gap-1.5 pt-1">
         @for (note of notes(); track note) {
           <span class="px-2.5 py-1 rounded-lg bg-[#fbf7f1] dark:bg-primary-black/60 border border-gray-200/70 dark:border-white/10 text-[11px] font-semibold text-gray-600 dark:text-gray-300">
-            {{ note }}
+            {{ i18n.tText(note) }}
           </span>
         }
       </div>
@@ -56,7 +56,7 @@
   <!-- Bottom price + interactive cart action -->
   <div class="pt-5 mt-6 border-t border-gray-100 dark:border-white/10 flex items-center justify-between gap-3">
     <div>
-      <span class="block text-[10px] uppercase tracking-widest text-gray-400 font-semibold">Precio</span>
+      <span class="block text-[10px] uppercase tracking-widest text-gray-400 font-semibold">{{ i18n.t('card.price') }}</span>
       <span class="text-2xl font-black text-yellow-accent font-display tabular-nums leading-none">
         {{ formattedPrice() }}
       </span>
@@ -66,18 +66,18 @@
       <button
         type="button"
         (click)="add()"
-        [attr.aria-label]="'Añadir ' + name() + ' al pedido'"
+        [attr.aria-label]="i18n.t('card.add') + ' ' + i18n.tText(name())"
         class="px-4 py-2.5 rounded-xl bg-primary-black dark:bg-white text-white-text dark:text-primary-black hover:bg-yellow-accent dark:hover:bg-yellow-accent hover:text-primary-black dark:hover:text-primary-black active:scale-95 flex items-center gap-2 transition-all duration-200 shadow-sm text-xs font-extrabold uppercase tracking-wider"
       >
         <i class="fas fa-plus text-[11px]" aria-hidden="true"></i>
-        <span>Agregar</span>
+        <span>{{ i18n.t('card.add') }}</span>
       </button>
     } @else {
       <div class="flex items-center gap-1.5 rounded-xl bg-[#fbf7f1] dark:bg-primary-black border border-yellow-accent/40 p-1">
         <button
           type="button"
           (click)="decrement()"
-          [attr.aria-label]="'Quitar uno de ' + name()"
+          [attr.aria-label]="i18n.t('cart.removeOne') + ' ' + i18n.tText(name())"
           class="w-8 h-8 rounded-lg hover:bg-yellow-accent hover:text-primary-black text-primary-black dark:text-white flex items-center justify-center transition-colors"
         >
           <i class="fas fa-minus text-[10px]" aria-hidden="true"></i>
@@ -88,7 +88,7 @@
         <button
           type="button"
           (click)="add()"
-          [attr.aria-label]="'Agregar otro ' + name()"
+          [attr.aria-label]="i18n.t('cart.addOne') + ' ' + i18n.tText(name())"
           class="w-8 h-8 rounded-lg bg-yellow-accent text-primary-black hover:opacity-90 flex items-center justify-center transition-opacity"
         >
           <i class="fas fa-plus text-[10px]" aria-hidden="true"></i>

@@ -16,19 +16,19 @@
     [class.translate-x-full]="!cart.isOpen()"
     role="dialog"
     aria-modal="true"
-    aria-label="Carrito de pedido"
+    [attr.aria-label]="i18n.t('cart.aria')"
   >
     <!-- Header -->
     <div class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-white/10">
       <h2 class="text-xl font-display font-bold text-primary-black dark:text-white-text">
-        Tu Pedido
+        {{ i18n.t('cart.title') }}
         @if (cart.count() > 0) {
           <span class="text-sm font-body font-normal text-gray-500">({{ cart.count() }})</span>
         }
       </h2>
       <button
         (click)="cart.close()"
-        aria-label="Cerrar carrito"
+        [attr.aria-label]="i18n.t('cart.close')"
         class="w-10 h-10 flex items-center justify-center rounded-lg text-primary-black dark:text-white-text hover:text-yellow-accent transition-colors"
       >
         <i class="fas fa-xmark text-xl"></i>
@@ -39,9 +39,9 @@
       <!-- Empty state -->
       <div class="flex-grow flex flex-col items-center justify-center text-center p-6 space-y-4">
         <i class="fas fa-mug-hot text-5xl text-yellow-accent/40"></i>
-        <p class="text-gray-500 dark:text-gray-400 font-body">Tu carrito está vacío.</p>
+        <p class="text-gray-500 dark:text-gray-400 font-body">{{ i18n.t('cart.empty') }}</p>
         <a routerLink="/menu" (click)="cart.close()" class="text-yellow-accent font-semibold hover:underline">
-          Ver el menú
+          {{ i18n.t('cart.viewMenu') }}
         </a>
         <a
           [href]="cart.whatsappDirectUrl"
@@ -50,7 +50,7 @@
           class="inline-flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-yellow-accent transition-colors"
         >
           <i class="fab fa-whatsapp text-sm text-yellow-accent" aria-hidden="true"></i>
-          Escribir directo por WhatsApp
+          {{ i18n.t('cart.whatsappDirect') }}
         </a>
       </div>
     } @else {
@@ -59,7 +59,7 @@
         @for (item of cart.items(); track item.name) {
           <div class="flex items-center gap-4">
             <div class="flex-grow min-w-0">
-              <p class="font-semibold text-primary-black dark:text-white-text truncate font-body">{{ item.name }}</p>
+              <p class="font-semibold text-primary-black dark:text-white-text truncate font-body">{{ i18n.tText(item.name) }}</p>
               <p class="text-sm font-bold text-yellow-accent tabular-nums">{{ cart.formatPrice(item.price) }}</p>
             </div>
 
@@ -67,7 +67,7 @@
             <div class="flex items-center gap-2 shrink-0">
               <button
                 (click)="cart.setQty(item.name, item.qty - 1)"
-                [attr.aria-label]="'Quitar uno de ' + item.name"
+                [attr.aria-label]="i18n.t('cart.removeOne') + ' ' + i18n.tText(item.name)"
                 class="w-9 h-9 rounded-full border border-gray-300 dark:border-white/15 text-primary-black dark:text-white-text hover:bg-yellow-accent hover:text-primary-black hover:border-yellow-accent transition-colors flex items-center justify-center"
               >
                 <i class="fas fa-minus text-xs"></i>
@@ -75,7 +75,7 @@
               <span class="w-6 text-center font-semibold text-primary-black dark:text-white-text tabular-nums">{{ item.qty }}</span>
               <button
                 (click)="cart.setQty(item.name, item.qty + 1)"
-                [attr.aria-label]="'Agregar uno de ' + item.name"
+                [attr.aria-label]="i18n.t('cart.addOne') + ' ' + i18n.tText(item.name)"
                 class="w-9 h-9 rounded-full border border-gray-300 dark:border-white/15 text-primary-black dark:text-white-text hover:bg-yellow-accent hover:text-primary-black hover:border-yellow-accent transition-colors flex items-center justify-center"
               >
                 <i class="fas fa-plus text-xs"></i>
@@ -84,7 +84,7 @@
 
             <button
               (click)="cart.remove(item.name)"
-              [attr.aria-label]="'Eliminar ' + item.name"
+              [attr.aria-label]="i18n.t('cart.remove') + ' ' + i18n.tText(item.name)"
               class="w-9 h-9 shrink-0 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors"
             >
               <i class="fas fa-trash-can text-sm"></i>
@@ -96,7 +96,7 @@
       <!-- Footer: total + checkout -->
       <div class="p-6 border-t border-gray-200 dark:border-white/10 space-y-4">
         <div class="flex justify-between items-center text-lg">
-          <span class="font-semibold text-primary-black dark:text-white-text">Total</span>
+          <span class="font-semibold text-primary-black dark:text-white-text">{{ i18n.t('cart.total') }}</span>
           <span class="font-black text-2xl text-yellow-accent font-display tabular-nums">{{ cart.formatPrice(cart.total()) }}</span>
         </div>
         <button
@@ -104,13 +104,13 @@
           class="w-full bg-yellow-accent text-primary-black font-extrabold py-4 rounded-xl flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-transform shadow-md"
         >
           <i class="fab fa-whatsapp text-xl"></i>
-          <span>Pedir por WhatsApp</span>
+          <span>{{ i18n.t('cart.orderWa') }}</span>
         </button>
         <button
           (click)="cart.clear()"
           class="w-full text-sm text-gray-500 hover:text-red-500 transition-colors font-body"
         >
-          Vaciar carrito
+          {{ i18n.t('cart.clear') }}
         </button>
       </div>
     }

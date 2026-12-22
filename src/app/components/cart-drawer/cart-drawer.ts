@@ -1,6 +1,7 @@
 import { Component, HostListener, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart.service';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-cart-drawer',
@@ -10,6 +11,7 @@ import { CartService } from '../../services/cart.service';
 })
 export class CartDrawerComponent {
   readonly cart = inject(CartService);
+  readonly i18n = inject(LanguageService);
 
   @HostListener('document:keydown.escape')
   onEscape(): void {

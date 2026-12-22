@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ThemeService } from '../../services/theme.service';
 import { CartService } from '../../services/cart.service';
 import { MenuService, Product } from '../../services/menu.service';
+import { LanguageService } from '../../services/language.service';
 import { DEMO_MENU, FEATURED_NAMES } from '../../data/demo-menu';
 import { formatCOP } from '../../utils/currency';
 
@@ -16,6 +17,7 @@ export class QrComponent implements OnInit {
   private readonly menuService = inject(MenuService);
   readonly themeService = inject(ThemeService);
   readonly cart = inject(CartService);
+  readonly i18n = inject(LanguageService);
 
   readonly whatsappUrl =
     'https://wa.me/573118332970?text=' + encodeURIComponent('¡Hola Coloquial! Quiero hacer una consulta o pedido.');
