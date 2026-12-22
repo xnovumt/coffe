@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, startWith } from 'rxjs';
 import { NavbarComponent } from './components/navbar/navbar';
@@ -9,7 +9,7 @@ import { CartService } from './services/cart.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent, FooterComponent, CartDrawerComponent],
+  imports: [RouterOutlet, RouterLink, NavbarComponent, FooterComponent, CartDrawerComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -30,5 +30,10 @@ export class App {
   readonly isQrRoute = computed(() => {
     const cleanPath = this.currentUrl().split('?')[0].split('#')[0];
     return cleanPath === '/qr' || cleanPath === '/carta';
+  });
+
+  readonly isMenuRoute = computed(() => {
+    const cleanPath = this.currentUrl().split('?')[0].split('#')[0];
+    return cleanPath === '/menu';
   });
 }
