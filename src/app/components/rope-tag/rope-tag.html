@@ -1,0 +1,47 @@
+<div class="inline-flex flex-col items-center select-none group" aria-hidden="false">
+  <!-- Minimalist twisted jute/rope loop hanging from a pin -->
+  <svg
+    viewBox="0 0 64 38"
+    class="w-12 h-7 text-[#9a6b3b] dark:text-[#d4a36a] overflow-visible transition-transform duration-500 origin-top group-hover:rotate-2"
+    fill="none"
+    aria-hidden="true"
+  >
+    <!-- Top anchor pin -->
+    <circle cx="32" cy="4" r="3" class="fill-primary-black dark:fill-[#e0a458]" />
+    <!-- Left & right twisted rope strands -->
+    <path
+      d="M32 6 C25 14, 21 24, 24 36"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
+    <path
+      d="M32 6 C27 14, 23 24, 25.5 36"
+      stroke="#c89d6c"
+      stroke-width="1.2"
+      stroke-dasharray="3 2.5"
+      stroke-linecap="round"
+    />
+    <path
+      d="M32 6 C39 14, 43 24, 40 36"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
+    <path
+      d="M32 6 C37 14, 41 24, 38.5 36"
+      stroke="#c89d6c"
+      stroke-width="1.2"
+      stroke-dasharray="3 2.5"
+      stroke-linecap="round"
+    />
+  </svg>
+
+  <!-- Hanging kraft/cream tag -->
+  <span
+    class="-mt-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#fbf7f1] dark:bg-secondary-gray/50 border border-[#b45309]/35 dark:border-[#e0a458]/35 shadow-sm text-yellow-accent font-extrabold text-xs uppercase tracking-[0.2em] font-body"
+  >
+    <span class="w-1.5 h-1.5 rounded-full bg-[#9a6b3b] dark:bg-[#e0a458]" aria-hidden="true"></span>
+    <span>{{ label() }}</span>
+  </span>
+</div>
