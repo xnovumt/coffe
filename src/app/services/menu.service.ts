@@ -10,6 +10,9 @@ export interface Product {
   description: string;
   price: number | string;
   category: string;
+  tag?: string;
+  notes?: string[];
+  highlight?: string;
 }
 
 @Injectable({

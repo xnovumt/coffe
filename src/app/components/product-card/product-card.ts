@@ -14,9 +14,21 @@ export class ProductCardComponent {
   readonly name = input.required<string>();
   readonly description = input.required<string>();
   readonly price = input.required<string | number>();
+  readonly tag = input<string>();
+  readonly notes = input<string[]>([]);
+  readonly highlight = input<string>();
+
   readonly formattedPrice = computed(() => formatCOP(this.price()));
+  readonly qtyInCart = computed(() => {
+    const found = this.cart.items().find((i) => i.name === this.name());
+    return found ? found.qty : 0;
+  });
 
   add(): void {
     this.cart.add(this.name(), this.price());
+  }
+
+  decrement(): void {
+    this.cart.setQty(this.name(), this.qtyInCart() - 1);
   }
 }

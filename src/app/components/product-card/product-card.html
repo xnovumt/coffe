@@ -1,27 +1,97 @@
-<div class="group relative bg-white dark:bg-secondary-gray/30 backdrop-blur-md p-6 rounded-2xl border border-gray-100 dark:border-white/5 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between overflow-hidden">
-  <!-- Interactive background light glow effect -->
-  <div class="absolute -top-10 -right-10 w-24 h-24 bg-yellow-accent/10 dark:bg-yellow-accent/5 rounded-full group-hover:scale-150 transition-transform duration-700"></div>
-  
-  <div class="relative z-10 flex-grow">
-    <h3 class="text-xl font-bold font-display text-primary-black dark:text-white-text mb-2 group-hover:text-yellow-accent transition-colors duration-300">
-      {{ name() }}
-    </h3>
-    <p class="text-gray-500 dark:text-gray-400 text-sm mb-6 leading-relaxed font-body">
-      {{ description() }}
-    </p>
+<article
+  class="group relative rounded-3xl bg-white dark:bg-secondary-gray/25 border transition-all duration-300 flex flex-col justify-between overflow-hidden p-6 shadow-sm hover:shadow-2xl hover:-translate-y-1.5"
+  [class.border-yellow-accent]="qtyInCart() > 0"
+  [class.ring-2]="qtyInCart() > 0"
+  [class.ring-yellow-accent/25]="qtyInCart() > 0"
+  [class.border-gray-200/80]="qtyInCart() === 0"
+  [class.dark:border-white/10]="qtyInCart() === 0"
+>
+  <!-- Top editorial bar -->
+  <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-yellow-accent via-[#e0a458] to-primary-black dark:to-white/20 opacity-80 group-hover:opacity-100 transition-opacity"></div>
+
+  <div class="space-y-4 pt-1">
+    <!-- Metadata badges -->
+    @if (tag() || highlight()) {
+      <div class="flex items-center justify-between gap-2">
+        @if (tag()) {
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-yellow-accent font-body">
+            {{ tag() }}
+          </span>
+        } @else {
+          <span></span>
+        }
+
+        @if (highlight()) {
+          <span class="px-2.5 py-0.5 rounded-full bg-yellow-accent/15 text-yellow-accent text-[10px] font-extrabold uppercase tracking-wider">
+            {{ highlight() }}
+          </span>
+        }
+      </div>
+    }
+
+    <!-- Title & description -->
+    <div class="space-y-2">
+      <h3 class="text-xl font-bold font-display text-primary-black dark:text-white-text group-hover:text-yellow-accent transition-colors duration-300 leading-snug">
+        {{ name() }}
+      </h3>
+      <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed font-body">
+        {{ description() }}
+      </p>
+    </div>
+
+    <!-- Tasting / attribute pills -->
+    @if (notes().length > 0) {
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        @for (note of notes(); track note) {
+          <span class="px-2.5 py-1 rounded-lg bg-[#fbf7f1] dark:bg-primary-black/60 border border-gray-200/70 dark:border-white/10 text-[11px] font-semibold text-gray-600 dark:text-gray-300">
+            {{ note }}
+          </span>
+        }
+      </div>
+    }
   </div>
-  
-  <div class="relative z-10 flex items-center justify-between mt-auto">
-    <span class="text-2xl font-black text-yellow-accent font-display tabular-nums">
-      {{ formattedPrice() }}
-    </span>
-    <button
-      type="button"
-      (click)="add()"
-      [attr.aria-label]="'Añadir ' + name() + ' al pedido'"
-      class="w-11 h-11 rounded-full bg-primary-black dark:bg-white/10 text-white-text dark:text-white hover:bg-yellow-accent dark:hover:bg-yellow-accent hover:text-primary-black dark:hover:text-primary-black active:scale-90 flex items-center justify-center transition-all duration-300 shadow"
-    >
-      <i class="fas fa-plus text-xs" aria-hidden="true"></i>
-    </button>
+
+  <!-- Bottom price + interactive cart action -->
+  <div class="pt-5 mt-6 border-t border-gray-100 dark:border-white/10 flex items-center justify-between gap-3">
+    <div>
+      <span class="block text-[10px] uppercase tracking-widest text-gray-400 font-semibold">Precio</span>
+      <span class="text-2xl font-black text-yellow-accent font-display tabular-nums leading-none">
+        {{ formattedPrice() }}
+      </span>
+    </div>
+
+    @if (qtyInCart() === 0) {
+      <button
+        type="button"
+        (click)="add()"
+        [attr.aria-label]="'Añadir ' + name() + ' al pedido'"
+        class="px-4 py-2.5 rounded-xl bg-primary-black dark:bg-white text-white-text dark:text-primary-black hover:bg-yellow-accent dark:hover:bg-yellow-accent hover:text-primary-black dark:hover:text-primary-black active:scale-95 flex items-center gap-2 transition-all duration-200 shadow-sm text-xs font-extrabold uppercase tracking-wider"
+      >
+        <i class="fas fa-plus text-[11px]" aria-hidden="true"></i>
+        <span>Agregar</span>
+      </button>
+    } @else {
+      <div class="flex items-center gap-1.5 rounded-xl bg-[#fbf7f1] dark:bg-primary-black border border-yellow-accent/40 p-1">
+        <button
+          type="button"
+          (click)="decrement()"
+          [attr.aria-label]="'Quitar uno de ' + name()"
+          class="w-8 h-8 rounded-lg hover:bg-yellow-accent hover:text-primary-black text-primary-black dark:text-white flex items-center justify-center transition-colors"
+        >
+          <i class="fas fa-minus text-[10px]" aria-hidden="true"></i>
+        </button>
+        <span class="w-6 text-center text-sm font-black text-primary-black dark:text-white tabular-nums">
+          {{ qtyInCart() }}
+        </span>
+        <button
+          type="button"
+          (click)="add()"
+          [attr.aria-label]="'Agregar otro ' + name()"
+          class="w-8 h-8 rounded-lg bg-yellow-accent text-primary-black hover:opacity-90 flex items-center justify-center transition-opacity"
+        >
+          <i class="fas fa-plus text-[10px]" aria-hidden="true"></i>
+        </button>
+      </div>
+    }
   </div>
-</div>
+</article>

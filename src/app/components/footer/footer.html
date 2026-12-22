@@ -1,45 +1,99 @@
-<footer class="bg-primary-black text-gray-400 py-12 px-6 border-t border-white/5 shadow-inner">
-  <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
-    <!-- Brand / About -->
-    <div class="space-y-4">
-      <img src="/coloquial_logo.svg" alt="Coloquial - Café de Experiencia" class="h-24 w-auto invert" />
-      <p class="text-sm text-gray-500 leading-relaxed font-body">
-        Cultivamos momentos y cosechamos experiencias. Visítanos y descubre por qué servimos el café de especialidad preferido de la ciudad.
-      </p>
-    </div>
+<footer class="relative overflow-hidden bg-[#17110d] text-[#f5efe8] border-t border-white/10">
+  <!-- Editorial Manifesto Strip (breaking the classic 3-column footer paradigm) -->
+  <div class="border-b border-white/10 py-14 px-6 bg-gradient-to-b from-[#241b14] to-[#17110d]">
+    <div class="container mx-auto max-w-6xl flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+      <div class="space-y-3 max-w-2xl">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-[0.25em] text-[#e0a458] font-body">
+          Esencia Coloquial · Mariquita, Tolima
+        </span>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-display font-black tracking-tight leading-none text-white">
+          Fresca y atemporal.
+        </h2>
+        <p class="font-display italic text-xl sm:text-2xl text-[#e0a458]">
+          “Amor en estado líquido” en cada taza y cada grano de origen.
+        </p>
+      </div>
 
-    <!-- Contact Quick Links -->
-    <div class="space-y-4">
-      <h3 class="text-lg font-semibold text-white-text font-display">Enlaces Rápidos</h3>
-      <ul class="space-y-2 text-sm font-body">
-        <li><a routerLink="/" class="hover:text-yellow-accent transition duration-300">Inicio</a></li>
-        <li><a routerLink="/menu" class="hover:text-yellow-accent transition duration-300">Menú Completo</a></li>
-        <li><a routerLink="/about" class="hover:text-yellow-accent transition duration-300">Nuestra Historia</a></li>
-        <li><a routerLink="/reconocimientos" class="hover:text-yellow-accent transition duration-300">Reconocimientos</a></li>
-        <li><a routerLink="/kit-qr" class="hover:text-yellow-accent transition duration-300">Kit QR</a></li>
-        <li><a routerLink="/contact" class="hover:text-yellow-accent transition duration-300">Contacto</a></li>
-      </ul>
-    </div>
-
-    <!-- Social / Community -->
-    <div class="space-y-4">
-      <h3 class="text-lg font-semibold text-white-text font-display">Comunidad</h3>
-      <p class="text-sm text-gray-500 font-body">Síguenos en nuestras redes sociales para estar al día de eventos y promociones.</p>
-      <div class="flex space-x-4">
-        <a href="https://www.instagram.com/coloquialcoffee" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-secondary-gray text-white-text hover:bg-yellow-accent hover:text-primary-black flex items-center justify-center transition-all duration-300 shadow-md">
-          <i class="fab fa-instagram text-lg"></i>
+      <div class="flex flex-wrap gap-3">
+        <a
+          routerLink="/menu"
+          class="px-6 py-3.5 rounded-2xl bg-[#e0a458] text-[#17110d] font-extrabold text-xs uppercase tracking-wider hover:scale-105 active:scale-95 transition-transform inline-flex items-center gap-2"
+        >
+          <span>Explorar la Carta</span>
+          <i class="fas fa-arrow-right text-[11px]" aria-hidden="true"></i>
         </a>
-        <a href="https://www.facebook.com/coloquialcafe" target="_blank" rel="noopener" aria-label="Facebook" class="w-10 h-10 rounded-full bg-secondary-gray text-white-text hover:bg-yellow-accent hover:text-primary-black flex items-center justify-center transition-all duration-300 shadow-md">
-          <i class="fab fa-facebook-f text-lg"></i>
+        <a
+          [href]="cart.whatsappDirectUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-6 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white font-bold text-xs uppercase tracking-wider hover:border-[#e0a458] hover:text-[#e0a458] transition-colors inline-flex items-center gap-2"
+        >
+          <i class="fab fa-whatsapp text-base text-[#e0a458]" aria-hidden="true"></i>
+          <span>Hablar por WhatsApp</span>
         </a>
       </div>
     </div>
   </div>
 
-  <div class="container mx-auto mt-12 pt-6 border-t border-white/5 text-center text-xs text-gray-600 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-    <p>&copy; {{ currentYear }} Coloquial. Todos los derechos reservados.</p>
-    <p class="font-body">
-      Hecho by <span class="text-yellow-accent font-semibold">xnovum</span>
-    </p>
+  <!-- Asymmetric Bento Footer -->
+  <div class="container mx-auto max-w-6xl px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Left: Brand + Store Details -->
+    <div class="lg:col-span-5 space-y-5">
+      <div class="flex items-center gap-4">
+        <img src="/coloquial_logo.svg" alt="Coloquial - Café de Experiencia" class="h-16 w-auto invert" />
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs text-gray-300 font-body">
+        <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 inline-flex items-center gap-2">
+          <i class="fas fa-location-dot text-[#e0a458]" aria-hidden="true"></i>
+          Carrera 2ª A #6-90 · Mariquita
+        </span>
+        <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 inline-flex items-center gap-2">
+          <i class="fas fa-clock text-[#e0a458]" aria-hidden="true"></i>
+          L–D · 8:00 AM – 9:00 PM
+        </span>
+        <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 inline-flex items-center gap-2">
+          <i class="fas fa-star text-[#e0a458]" aria-hidden="true"></i>
+          4.7 ★ Google Maps
+        </span>
+      </div>
+    </div>
+
+    <!-- Right: Pill Navigation + Socials -->
+    <div class="lg:col-span-7 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-8">
+      <div class="space-y-3">
+        <p class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-gray-400">Explora el sitio</p>
+        <div class="flex flex-wrap gap-2 max-w-md">
+          <a routerLink="/" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-[#e0a458] hover:text-[#17110d] text-xs font-semibold transition-colors">Inicio</a>
+          <a routerLink="/menu" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-[#e0a458] hover:text-[#17110d] text-xs font-semibold transition-colors">Menú</a>
+          <a routerLink="/qr" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-[#e0a458] hover:text-[#17110d] text-xs font-semibold transition-colors">Vista QR</a>
+          <a routerLink="/reconocimientos" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-[#e0a458] hover:text-[#17110d] text-xs font-semibold transition-colors">Reconocimientos</a>
+          <a routerLink="/about" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-[#e0a458] hover:text-[#17110d] text-xs font-semibold transition-colors">Nuestra Historia</a>
+          <a routerLink="/kit-qr" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-[#e0a458] hover:text-[#17110d] text-xs font-semibold transition-colors">Kit QR</a>
+          <a routerLink="/contact" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-[#e0a458] hover:text-[#17110d] text-xs font-semibold transition-colors">Contacto</a>
+        </div>
+      </div>
+
+      <div class="space-y-3 shrink-0">
+        <p class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-gray-400">Comunidad</p>
+        <div class="flex items-center gap-3">
+          <a href="https://www.instagram.com/coloquialcoffee" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 text-white hover:bg-[#e0a458] hover:text-[#17110d] flex items-center justify-center transition-colors">
+            <i class="fab fa-instagram text-lg" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.facebook.com/coloquialcafe" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 text-white hover:bg-[#e0a458] hover:text-[#17110d] flex items-center justify-center transition-colors">
+            <i class="fab fa-facebook-f text-lg" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Legal & Credit -->
+  <div class="border-t border-white/10 py-5 px-6">
+    <div class="container mx-auto max-w-6xl flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-400">
+      <p>&copy; {{ currentYear }} Coloquial Coffee. Todos los derechos reservados.</p>
+      <p class="font-body">
+        Hecho by <span class="text-[#e0a458] font-semibold">xnovum</span>
+      </p>
+    </div>
   </div>
 </footer>
