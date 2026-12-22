@@ -1,10 +1,11 @@
 import { Component, input, computed, inject } from '@angular/core';
 import { CartService } from '../../services/cart.service';
 import { formatCOP } from '../../utils/currency';
+import { CardRopesComponent } from '../card-ropes/card-ropes';
 
 @Component({
   selector: 'app-product-card',
-  imports: [],
+  imports: [CardRopesComponent],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css'
 })

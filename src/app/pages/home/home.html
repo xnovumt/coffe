@@ -17,7 +17,7 @@
 <section class="py-24 bg-gray-50 dark:bg-primary-black transition-colors duration-500">
   <div class="container mx-auto px-6">
     <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
-      <app-rope-tag label="Recomendado"></app-rope-tag>
+      <span class="text-yellow-accent font-extrabold text-sm uppercase tracking-widest font-body">Recomendado</span>
       <h2 class="text-4xl md:text-5xl font-display font-black text-primary-black dark:text-white-text leading-tight">
         Nuestros Favoritos del Mes
       </h2>
@@ -71,7 +71,9 @@
 <section class="py-20 px-6 bg-[#fbf7f1] dark:bg-[#17110d] border-t border-gray-200/70 dark:border-white/5 transition-colors duration-500">
   <div class="container mx-auto max-w-6xl">
     <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
-      <app-rope-tag label="Origen Fresno, Tolima"></app-rope-tag>
+      <span class="text-yellow-accent font-extrabold text-sm uppercase tracking-widest font-body">
+        Origen Fresno, Tolima
+      </span>
       <h2 class="text-3xl md:text-5xl font-display font-black text-primary-black dark:text-white-text leading-tight">
         Lleva Nuestro Café a Casa
       </h2>
@@ -135,7 +137,8 @@
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
       <!-- Card 1 -->
-      <div class="group p-8 bg-gray-50 dark:bg-secondary-gray/20 rounded-3xl border border-gray-100 dark:border-white/5 hover:border-yellow-accent/20 hover:shadow-xl transition-all duration-300 text-center space-y-6">
+      <div class="relative mt-5 group p-8 bg-gray-50 dark:bg-secondary-gray/20 rounded-3xl border border-gray-100 dark:border-white/5 hover:border-yellow-accent/20 hover:shadow-xl transition-all duration-300 text-center space-y-6">
+        <app-card-ropes></app-card-ropes>
         <div class="w-16 h-16 rounded-2xl bg-yellow-accent/10 flex items-center justify-center mx-auto text-yellow-accent group-hover:scale-110 group-hover:bg-yellow-accent group-hover:text-primary-black transition-all duration-500">
           <i class="fas fa-mug-hot text-3xl"></i>
         </div>
@@ -148,7 +151,8 @@
       </div>
 
       <!-- Card 2 -->
-      <div class="group p-8 bg-gray-50 dark:bg-secondary-gray/20 rounded-3xl border border-gray-100 dark:border-white/5 hover:border-yellow-accent/20 hover:shadow-xl transition-all duration-300 text-center space-y-6">
+      <div class="relative mt-5 group p-8 bg-gray-50 dark:bg-secondary-gray/20 rounded-3xl border border-gray-100 dark:border-white/5 hover:border-yellow-accent/20 hover:shadow-xl transition-all duration-300 text-center space-y-6">
+        <app-card-ropes></app-card-ropes>
         <div class="w-16 h-16 rounded-2xl bg-yellow-accent/10 flex items-center justify-center mx-auto text-yellow-accent group-hover:scale-110 group-hover:bg-yellow-accent group-hover:text-primary-black transition-all duration-500">
           <i class="fas fa-cookie-bite text-3xl"></i>
         </div>
@@ -161,7 +165,8 @@
       </div>
 
       <!-- Card 3 -->
-      <div class="group p-8 bg-gray-50 dark:bg-secondary-gray/20 rounded-3xl border border-gray-100 dark:border-white/5 hover:border-yellow-accent/20 hover:shadow-xl transition-all duration-300 text-center space-y-6">
+      <div class="relative mt-5 group p-8 bg-gray-50 dark:bg-secondary-gray/20 rounded-3xl border border-gray-100 dark:border-white/5 hover:border-yellow-accent/20 hover:shadow-xl transition-all duration-300 text-center space-y-6">
+        <app-card-ropes></app-card-ropes>
         <div class="w-16 h-16 rounded-2xl bg-yellow-accent/10 flex items-center justify-center mx-auto text-yellow-accent group-hover:scale-110 group-hover:bg-yellow-accent group-hover:text-primary-black transition-all duration-500">
           <i class="fas fa-heart text-3xl"></i>
         </div>
@@ -179,7 +184,8 @@
 <!-- Google Maps Reputation -->
 <section class="py-20 px-6 bg-[#fbf7f1] dark:bg-[#17110d] border-t border-gray-200/70 dark:border-white/5 transition-colors duration-500">
   <div class="container mx-auto max-w-5xl">
-    <div class="rounded-3xl bg-white dark:bg-secondary-gray/20 border border-gray-200/80 dark:border-white/10 p-8 md:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div class="relative mt-5 rounded-3xl bg-white dark:bg-secondary-gray/20 border border-gray-200/80 dark:border-white/10 p-8 md:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <app-card-ropes></app-card-ropes>
       <div class="lg:col-span-5 space-y-4">
         <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-yellow-accent font-body">
           <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
