@@ -182,49 +182,154 @@
 </section>
 
 <!-- Google Maps Reputation -->
-<section class="bg-topo-subtle py-20 px-6 bg-[#fbf7f1] dark:bg-[#17110d] border-t border-gray-200/70 dark:border-white/5 transition-colors duration-500">
-  <div class="relative z-10 container mx-auto max-w-5xl">
-    <div class="relative mt-5 rounded-3xl bg-white dark:bg-secondary-gray/20 border border-gray-200/80 dark:border-white/10 p-8 md:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<section class="bg-topo-subtle py-20 px-4 sm:px-6 bg-[#fbf7f1] dark:bg-[#17110d] border-t border-gray-200/70 dark:border-white/5 transition-colors duration-500">
+  <div class="relative z-10 container mx-auto max-w-6xl">
+    <div class="relative mt-5 rounded-3xl bg-white dark:bg-secondary-gray/20 border border-gray-200/80 dark:border-white/10 p-6 sm:p-8 md:p-10 shadow-sm space-y-8">
       <app-card-ropes></app-card-ropes>
-      <div class="lg:col-span-5 space-y-4">
-        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-yellow-accent font-body">
-          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-          Google Maps · Mariquita
-        </span>
-        <div class="flex items-baseline gap-3">
-          <span class="text-5xl md:text-6xl font-display font-black text-primary-black dark:text-white-text tabular-nums">
-            4.7
-          </span>
-          <div class="space-y-1">
-            <div class="flex items-center gap-1 text-yellow-accent text-base" aria-label="Calificación de 4.7 sobre 5 estrellas">
-              <i class="fas fa-star" aria-hidden="true"></i>
-              <i class="fas fa-star" aria-hidden="true"></i>
-              <i class="fas fa-star" aria-hidden="true"></i>
-              <i class="fas fa-star" aria-hidden="true"></i>
-              <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left column: rating, live status, address & interactive actions -->
+        <div class="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-yellow-accent font-body">
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                Google Maps · Mariquita
+              </span>
+
+              @if (isOpenNow) {
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                  Abierto hoy · hasta 9:00 PM
+                </span>
+              } @else {
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 text-[11px] font-bold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>
+                  Cerrado ahora · abre 8:00 AM
+                </span>
+              }
             </div>
-            <p class="text-xs font-semibold text-gray-500 dark:text-gray-400">
-              Más de 120 reseñas de visitantes
-            </p>
+
+            <div class="flex items-baseline gap-3">
+              <span class="text-5xl md:text-6xl font-display font-black text-primary-black dark:text-white-text tabular-nums">
+                4.7
+              </span>
+              <div class="space-y-1">
+                <div class="flex items-center gap-1 text-yellow-accent text-base" aria-label="Calificación de 4.7 sobre 5 estrellas">
+                  <i class="fas fa-star" aria-hidden="true"></i>
+                  <i class="fas fa-star" aria-hidden="true"></i>
+                  <i class="fas fa-star" aria-hidden="true"></i>
+                  <i class="fas fa-star" aria-hidden="true"></i>
+                  <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                </div>
+                <p class="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                  Más de 120 reseñas de visitantes
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#fbf7f1] dark:bg-primary-black/60 border border-gray-200/70 dark:border-white/5 space-y-1.5 text-sm">
+              <p class="font-bold text-primary-black dark:text-white-text flex items-start gap-2">
+                <i class="fas fa-location-dot text-yellow-accent mt-1 shrink-0" aria-hidden="true"></i>
+                <span>{{ address }}</span>
+              </p>
+              <p class="text-xs text-gray-600 dark:text-gray-400 flex items-center gap-2 pl-5">
+                <i class="fas fa-clock text-yellow-accent/80" aria-hidden="true"></i>
+                <span>Lunes a Domingo · 8:00 AM – 9:00 PM</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <div class="flex flex-wrap gap-2.5">
+              <a
+                [href]="directionsUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-yellow-accent text-primary-black font-extrabold py-3 px-5 rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-transform text-xs uppercase tracking-wider shadow-sm"
+              >
+                <i class="fas fa-route" aria-hidden="true"></i>
+                <span>Cómo llegar</span>
+              </a>
+              <a
+                [href]="wazeUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-primary-black dark:bg-white text-white-text dark:text-primary-black font-extrabold py-3 px-4 rounded-xl hover:bg-yellow-accent dark:hover:bg-yellow-accent hover:text-primary-black dark:hover:text-primary-black transition-colors text-xs uppercase tracking-wider"
+              >
+                <i class="fas fa-location-arrow" aria-hidden="true"></i>
+                <span>Waze</span>
+              </a>
+              <button
+                type="button"
+                (click)="copyAddress()"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#fbf7f1] dark:bg-primary-black/70 border border-gray-200 dark:border-white/10 text-primary-black dark:text-white-text font-bold text-xs uppercase tracking-wider hover:border-yellow-accent transition-colors cursor-pointer"
+              >
+                <i [class]="addressCopied() ? 'fas fa-check text-emerald-600 dark:text-emerald-400' : 'fas fa-copy text-yellow-accent'" aria-hidden="true"></i>
+                <span>{{ addressCopied() ? '¡Dirección copiada!' : 'Copiar dirección' }}</span>
+              </button>
+            </div>
+
+            <a
+              [href]="reviewsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-yellow-accent hover:underline"
+            >
+              <span>Ver reseñas en Google Maps</span>
+              <i class="fas fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
-        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-          Quienes nos visitan en San Sebastián de Mariquita nos recomiendan por la calidad de nuestro café y la cercanía de cada preparación.
-        </p>
-        <div class="pt-1">
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Coloquial+Coffee+Mariquita+Tolima"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2.5 bg-primary-black dark:bg-white text-white-text dark:text-primary-black font-extrabold py-3 px-6 rounded-xl hover:bg-yellow-accent dark:hover:bg-yellow-accent hover:text-primary-black dark:hover:text-primary-black transition-colors text-xs uppercase tracking-wider"
-          >
-            <span>Ver reseñas en Google Maps</span>
-            <i class="fas fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i>
-          </a>
+
+        <!-- Right column: interactive embedded map with mode toggle -->
+        <div class="lg:col-span-7 min-w-0 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium inline-flex items-center gap-1.5">
+              <i class="fas fa-hand-pointer text-yellow-accent/80" aria-hidden="true"></i>
+              <span>Mapa interactivo · arrastra o haz zoom</span>
+            </p>
+            <div
+              role="group"
+              aria-label="Vista del mapa"
+              class="inline-flex p-1 rounded-xl bg-[#fbf7f1] dark:bg-primary-black/70 border border-gray-200/80 dark:border-white/10 gap-1"
+            >
+              <button
+                type="button"
+                (click)="setMapMode('map')"
+                [class]="mapMode() === 'map'
+                  ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-yellow-accent text-primary-black transition-colors cursor-pointer'
+                  : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-primary-black dark:hover:text-white transition-colors cursor-pointer'"
+              >
+                Mapa
+              </button>
+              <button
+                type="button"
+                (click)="setMapMode('satellite')"
+                [class]="mapMode() === 'satellite'
+                  ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-yellow-accent text-primary-black transition-colors cursor-pointer'
+                  : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-primary-black dark:hover:text-white transition-colors cursor-pointer'"
+              >
+                Satélite
+              </button>
+            </div>
+          </div>
+
+          <div class="relative w-full flex-1 min-h-[300px] sm:min-h-[360px] rounded-2xl overflow-hidden border border-gray-200/80 dark:border-white/10 bg-[#fbf7f1] dark:bg-primary-black">
+            <iframe
+              [src]="activeMapUrl()"
+              title="Ubicación interactiva de Coloquial Coffee en San Sebastián de Mariquita, Tolima"
+              class="w-full h-full min-h-[300px] sm:min-h-[360px] border-0"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
         </div>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <!-- Reputation highlights -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-gray-100 dark:border-white/10">
         <div class="p-5 rounded-2xl bg-[#fbf7f1] dark:bg-primary-black/60 border border-gray-200/70 dark:border-white/5 space-y-2">
           <i class="fas fa-mug-hot text-yellow-accent text-lg" aria-hidden="true"></i>
           <h3 class="font-display font-bold text-base text-primary-black dark:text-white-text">
